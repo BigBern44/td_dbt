@@ -18,7 +18,6 @@ renamed as (
         seller_id,
 
         -- attributs
-        cast(quantity as int64)                                                          as quantity,
         cast(price as numeric)                                                           as item_price,
         cast(shipping_cost as numeric)                                                   as shipping_cost,
 

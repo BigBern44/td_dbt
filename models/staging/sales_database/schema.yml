@@ -72,8 +72,6 @@ models:
               name: stg_order_item_seller_id_relationships
               to: ref('stg_sales_database_seller')
               field: seller_id
-      - name: quantity
-        description: "Calculated column: quantity cast to INT64."
       - name: item_price
         description: "Calculated column: unit price cast to NUMERIC (renamed from price)."
       - name: shipping_cost
@@ -122,8 +120,6 @@ models:
         description: "Calculated column: product length in cm, cast to NUMERIC."
       - name: product_height_cm
         description: "Calculated column: product height in cm, cast to NUMERIC."
-      - name: product_width_cm
-        description: "Calculated column: product width in cm, cast to NUMERIC."
 
   - name: stg_sales_database_seller
     description: "Cleaned seller data. One row per seller."
@@ -205,5 +201,3 @@ models:
               quote: false
       - name: feedback_form_sent_date
         description: "Calculated column: date the feedback form was sent, cast to DATE."
-      - name: feedback_answered_at
-        description: "Calculated column: timestamp the feedback was answered, cast to TIMESTAMP."

@@ -24,8 +24,7 @@ renamed as (
         -- dimensions / poids
         cast(product_weight_g as numeric)         as product_weight_g,
         cast(product_length_cm as numeric)        as product_length_cm,
-        cast(product_height_cm as numeric)        as product_height_cm,
-        cast(product_width_cm as numeric)         as product_width_cm
+        cast(product_height_cm as numeric)        as product_height_cm
 
     from source
 

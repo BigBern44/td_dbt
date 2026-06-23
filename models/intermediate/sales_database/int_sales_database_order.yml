@@ -36,10 +36,8 @@ models:
         description: "State of the customer (joins to the account manager mapping)."
       - name: item_count
         description: "Number of order lines in the order."
-      - name: total_quantity
-        description: "Total number of units across all order lines."
       - name: total_items_amount
-        description: "Sum of item_price * quantity across the order lines."
+        description: "Sum of item_price across the order lines."
       - name: total_shipping_cost
         description: "Total shipping cost across the order lines."
       - name: total_order_amount

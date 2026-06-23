@@ -30,7 +30,9 @@ renamed as (
 deduplicated as (
 
     -- suppression des doublons éventuels sur la clé (feedback_id, order_id)
-    select *
+    -- feedback_answered_at sert uniquement à départager les doublons (ordre de
+    -- récence) puis est exclu de la sortie via EXCEPT
+    select * except (feedback_answered_at)
     from renamed
     qualify row_number() over (
         partition by feedback_pk
