@@ -122,8 +122,6 @@ models:
         description: "Calculated column: product length in cm, cast to NUMERIC."
       - name: product_height_cm
         description: "Calculated column: product height in cm, cast to NUMERIC."
-      - name: product_width_cm
-        description: "Calculated column: product width in cm, cast to NUMERIC."
 
   - name: stg_sales_database_seller
     description: "Cleaned seller data. One row per seller."
