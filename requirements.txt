@@ -1,0 +1,3 @@
+# Environnement dbt local (BigQuery). Installer via : uv pip install -r requirements.txt
+# dbt-bigquery tire dbt-core comme dépendance.
+dbt-bigquery>=1.8,<2.0

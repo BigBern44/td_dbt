@@ -1,0 +1,35 @@
+name: 'td_dbt'
+version: '1.0.0'
+config-version: 2
+
+# Profil dbt (dbt Cloud le surcharge ; pour un run local cf. README).
+profile: 'default'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Matérialisation par couche / sous-dossier (conventions du projet) :
+#   staging                       -> view  (nettoyage)
+#   intermediate                  -> view  (transformations métier par source)
+#   intermediate/google_analytics -> table (volumétrie GA4)
+#   mart                          -> table (modèles finaux consommés par les dashboards)
+# NB : tous les modèles sont matérialisés dans UN SEUL dataset (target.schema du profil).
+models:
+  td_dbt:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+      google_analytics:
+        +materialized: table
+    mart:
+      +materialized: table

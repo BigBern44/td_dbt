@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mrt_order_daily_report
+    description: '{{ doc("mrt_order_daily_report") }}'
+    columns:
+      - name: order_daily_report_id
+        description: "Surrogate primary key (hash of order_date + order_status + account_manager)."
+        data_tests:
+          - unique:
+              name: mrt_order_daily_report_order_daily_report_id_unique
+          - not_null:
+              name: mrt_order_daily_report_order_daily_report_id_not_null
+      - name: order_date
+        description: "Calendar date of the orders."
+        data_tests:
+          - not_null:
+              name: mrt_order_daily_report_order_date_not_null
+      - name: order_status
+        description: "Lifecycle status of the orders."
+        data_tests:
+          - accepted_values:
+              name: mrt_order_daily_report_order_status_accepted_values
+              values: ['created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'unavailable', 'canceled']
+      - name: account_manager
+        description: "Account manager responsible for the customer state ('unassigned' if the state has no mapping)."
+      - name: order_count
+        description: "Number of orders in the group."
+      - name: total_revenue
+        description: "Total revenue (items + shipping) in the group."
+      - name: avg_feedback_score
+        description: "Average customer feedback score across the orders in the group."

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_sales_database_user
+    description: '{{ doc("int_sales_database_user") }}'
+    columns:
+      - name: customer_id
+        description: "Primary key — unique identifier of the customer."
+        data_tests:
+          - unique:
+              name: int_sales_database_user_customer_id_unique
+          - not_null:
+              name: int_sales_database_user_customer_id_not_null
+      - name: customer_city
+        description: "City of the customer."
+      - name: customer_state
+        description: "State of the customer."
+      - name: customer_zip_code
+        description: "Customer ZIP code (kept as string to preserve leading zeros)."
+      - name: total_orders
+        description: "Number of distinct orders placed by the customer."
+      - name: total_spent
+        description: "Total amount spent by the customer (items + shipping)."
+      - name: first_order_at
+        description: "Timestamp of the customer's first order."
+      - name: last_order_at
+        description: "Timestamp of the customer's most recent order."

@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_sales_database_order
+    description: '{{ doc("int_sales_database_order") }}'
+    columns:
+      - name: order_id
+        description: "Primary key — unique identifier of the order."
+        data_tests:
+          - unique:
+              name: int_sales_database_order_order_id_unique
+          - not_null:
+              name: int_sales_database_order_order_id_not_null
+      - name: customer_id
+        description: "Foreign key to the customer who placed the order."
+        data_tests:
+          - relationships:
+              name: int_sales_database_order_customer_id_relationships
+              to: ref('stg_sales_database_user')
+              field: customer_id
+      - name: order_status
+        description: "Lifecycle status of the order."
+        data_tests:
+          - accepted_values:
+              name: int_sales_database_order_order_status_accepted_values
+              values: ['created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'unavailable', 'canceled']
+      - name: ordered_at
+        description: "Timestamp at which the order was placed."
+      - name: order_date
+        description: "Calendar date derived from ordered_at."
+      - name: delivery_days
+        description: "Number of days between order and delivery (null while not delivered)."
+      - name: customer_city
+        description: "City of the customer who placed the order."
+      - name: customer_state
+        description: "State of the customer (joins to the account manager mapping)."
+      - name: item_count
+        description: "Number of order lines in the order."
+      - name: total_quantity
+        description: "Total number of units across all order lines."
+      - name: total_items_amount
+        description: "Sum of item_price * quantity across the order lines."
+      - name: total_shipping_cost
+        description: "Total shipping cost across the order lines."
+      - name: total_order_amount
+        description: "Total order amount (items amount + shipping cost)."
+      - name: feedback_count
+        description: "Number of feedback entries attached to the order."
+      - name: avg_feedback_score
+        description: "Average customer feedback score for the order."

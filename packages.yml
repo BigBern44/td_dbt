@@ -1,0 +1,6 @@
+# À placer à la racine du projet dbt (à côté de dbt_project.yml)
+# puis lancer : dbt deps
+packages:
+  # Utilisé pour generate_surrogate_key (PK surrogate : order_item, payment, feedback, event, sessions, mart)
+  - package: dbt-labs/dbt_utils
+    version: [">=1.0.0", "<2.0.0"]
