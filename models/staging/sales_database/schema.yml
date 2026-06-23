@@ -203,5 +203,3 @@ models:
               quote: false
       - name: feedback_form_sent_date
         description: "Calculated column: date the feedback form was sent, cast to DATE."
-      - name: feedback_answered_at
-        description: "Calculated column: timestamp the feedback was answered, cast to TIMESTAMP."
