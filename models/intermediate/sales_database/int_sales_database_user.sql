@@ -23,7 +23,7 @@ order_amounts as (
 
     select
         order_id,
-        sum(item_price * quantity) + sum(shipping_cost) as order_amount
+        sum(item_price) + sum(shipping_cost) as order_amount
     from order_items
     group by order_id
 

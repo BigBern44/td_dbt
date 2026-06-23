@@ -30,8 +30,7 @@ order_items_agg as (
     select
         order_id,
         count(*)                            as item_count,
-        sum(quantity)                       as total_quantity,
-        sum(item_price * quantity)          as total_items_amount,
+        sum(item_price)                     as total_items_amount,
         sum(shipping_cost)                  as total_shipping_cost
     from order_items
     group by order_id
@@ -75,7 +74,6 @@ final as (
 
         -- mesures lignes de commande
         coalesce(oi.item_count, 0)                          as item_count,
-        coalesce(oi.total_quantity, 0)                      as total_quantity,
         coalesce(oi.total_items_amount, 0)                  as total_items_amount,
         coalesce(oi.total_shipping_cost, 0)                 as total_shipping_cost,
         coalesce(oi.total_items_amount, 0)

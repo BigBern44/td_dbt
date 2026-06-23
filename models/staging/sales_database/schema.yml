@@ -72,8 +72,6 @@ models:
               name: stg_order_item_seller_id_relationships
               to: ref('stg_sales_database_seller')
               field: seller_id
-      - name: quantity
-        description: "Calculated column: quantity cast to INT64."
       - name: item_price
         description: "Calculated column: unit price cast to NUMERIC (renamed from price)."
       - name: shipping_cost
